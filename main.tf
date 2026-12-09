@@ -9,5 +9,15 @@ resource "azurerm_automation_python3_package" "automation_python3_packages" {
   hash_algorithm          = each.value.hash_algorithm
   hash_value              = each.value.hash_value
   tags                    = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
